@@ -1,3 +1,4 @@
+import { BASE } from "../basePath";
 export const AUDIO_LANGS = ["ko", "en", "vi", "bn", "uz", "ru", "ur", "ne", "zh", "id"] as const;
 export const AUDIO_ITEMS = 8;
 export const AUDIO_SEGMENTS = [
@@ -8,7 +9,7 @@ export const AUDIO_SEGMENTS = [
 export type AudioSegment = (typeof AUDIO_SEGMENTS)[number];
 
 export function getAudioPath(lang: string, audioId: string): string {
-  return `/audio/${lang}/${audioId}.mp3`;
+  return `${BASE}/audio/${lang}/${audioId}.mp3`;
 }
 
 /**
@@ -20,7 +21,7 @@ export const audioManifest: Record<string, string> = Object.fromEntries(
     Array.from({ length: AUDIO_ITEMS }, (_, i) =>
       AUDIO_SEGMENTS.map((seg) => {
         const audioId = `q${i + 1}_${seg}`;
-        return [`${lang}/${audioId}`, `/audio/${lang}/${audioId}.mp3`];
+        return [`${lang}/${audioId}`, `${BASE}/audio/${lang}/${audioId}.mp3`];
       })
     ).flat()
   )

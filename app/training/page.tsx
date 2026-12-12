@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "../basePath";
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 
 type LanguageCode = "ko" | "en" | "vi" | "bn" | "uz" | "ru" | "ur" | "ne" | "zh" | "id";
@@ -1085,7 +1086,7 @@ export default function TrainingPage() {
   }, [translateLanguage]);
 
   const playAudio = (audioId: string, fallbackText?: string) => {
-    const src = `/audio/${uiLanguage}/${audioId}.mp3`;
+    const src = `${BASE}/audio/${uiLanguage}/${audioId}.mp3`;
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -1116,7 +1117,7 @@ export default function TrainingPage() {
             audioRef.current.pause();
             audioRef.current.currentTime = 0;
           }
-          const audio = new Audio(`/audio/${uiLanguage}/q${q + 1}_main.mp3`);
+          const audio = new Audio(`${BASE}/audio/${uiLanguage}/q${q + 1}_main.mp3`);
           audioRef.current = audio;
           audio.onended = () => resolve();
           audio.onerror = () => setTimeout(resolve, 300);
@@ -1135,7 +1136,7 @@ export default function TrainingPage() {
       setSelectedQuizAnswer(null);
       setStatusMessage(uiText[nextLang].languageChanged);
       if (typeof window !== "undefined") {
-        window.history.replaceState(null, "", `/training?lang=${nextLang}`);
+        window.history.replaceState(null, "", `${BASE}/training?lang=${nextLang}`);
       }
     };
     playSequence();
@@ -1187,7 +1188,7 @@ export default function TrainingPage() {
 
     if (typeof window !== "undefined") {
       window.speechSynthesis.cancel();
-      window.history.replaceState(null, "", `/training?lang=${languageCode}`);
+      window.history.replaceState(null, "", `${BASE}/training?lang=${languageCode}`);
     }
   };
 
@@ -1222,7 +1223,7 @@ export default function TrainingPage() {
     setStatusMessage(text.translatingStatus);
 
     try {
-      const response = await fetch("/api/translate", {
+      const response = await fetch(`${BASE}/api/translate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -1298,7 +1299,7 @@ export default function TrainingPage() {
     setStatusMessage(text.pdfLoading);
 
     try {
-      const response = await fetch("/api/pdf", {
+      const response = await fetch(`${BASE}/api/pdf`, {
         method: "POST",
         body: formData
       });
